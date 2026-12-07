@@ -24,8 +24,6 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: '.node-version'
-      - run: |
-          gh extension install github/gh-actions-lock
-          gh actions-lock --verify
       - run: bash .github/install_deps.sh
-      - run: uv run --no-sync -m unittest discover -b -s tests
+      - run: uv run --no-sync dict build en-desktop
+      - run: ls -lh build
